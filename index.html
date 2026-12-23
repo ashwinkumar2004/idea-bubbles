@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board | Idea Bubbles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="brand" href="index.html">Idea Bubbles</a>
+<div><a href="index.html">Board</a><a href="account.html" data-in hidden>Account</a><a href="login.html" data-out hidden>Log in</a></div></nav>
+<main>
+<h1>Which ideas are worth building?</h1>
+<form id="add" class="composer" data-in hidden>
+  <input id="title" maxlength="100" placeholder="Short title of your idea" aria-label="Title" required>
+  <textarea id="details" rows="7" maxlength="5000" placeholder="Describe the problem statement and your idea (optional)" aria-label="Description"></textarea>
+  <select id="rating" aria-label="Rating"></select>
+  <button>Add idea</button>
+</form>
+<div class="row tools">
+  <input type="search" id="search" placeholder="Search ideas" aria-label="Search ideas">
+  <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="best">Best rated first</option><option value="az">A to Z</option></select>
+  <button type="button" id="export" class="quiet">Download CSV</button>
+</div>
+<div class="row" id="filters"></div>
+<p id="empty" hidden>No ideas to show. Add one, or change your search.</p>
+<div id="board"></div>
+</main>
+<dialog id="editor">
+  <form id="edit">
+    <input id="editTitle" maxlength="100" aria-label="Title" required>
+    <textarea id="editDetails" rows="10" maxlength="5000" aria-label="Description"></textarea>
+    <select id="editRating" aria-label="Rating"></select>
+    <button>Save</button>
+    <button type="button" id="del" class="danger">Delete</button>
+    <button type="button" id="cancel" class="quiet">Cancel</button>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="common.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account | Idea Bubbles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="brand" href="index.html">Idea Bubbles</a>
+<div><a href="index.html">Board</a><a href="account.html" data-in hidden>Account</a><a href="login.html" data-out hidden>Log in</a></div></nav>
+<main class="card" data-in hidden>
+<h1>Your account</h1>
+<dl id="details"></dl>
+<form id="pass">
+  <input type="password" id="newpass" minlength="8" placeholder="New password (8+ characters)" aria-label="New password" required>
+  <button>Change password</button>
+  <p id="msg" role="alert"></p>
+</form>
+<button id="logout" class="danger">Log out</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="common.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
